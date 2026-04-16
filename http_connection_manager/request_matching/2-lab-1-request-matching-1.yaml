@@ -11,8 +11,6 @@ static_resources:
               typed_config:
                 "@type": type.googleapis.com/envoy.extensions.filters.network.http_connection_manager.v3.HttpConnectionManager
                 stat_prefix: hello_service
-                http_filters:
-                  - name: envoy.filters.http.router
                 route_config:
                   name: route
                   virtual_hosts:
@@ -27,8 +25,7 @@ static_resources:
                               inline_string: "hello - path"
                         - match:
                             safe_regex:
-                              google_re2: {}
-                              regex: ^/hello/\d+$
+                              regex: "^/hello/\\d+$"
                           direct_response:
                             status: 200
                             body:
@@ -39,3 +36,7 @@ static_resources:
                             status: 200
                             body:
                               inline_string: "hello - prefix"
+                http_filters:
+                  - name: envoy.filters.http.router
+                    typed_config:
+                      "@type": type.googleapis.com/envoy.extensions.filters.http.router.v3.Router
