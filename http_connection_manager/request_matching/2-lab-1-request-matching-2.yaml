@@ -11,8 +11,6 @@ static_resources:
               typed_config:
                 "@type": type.googleapis.com/envoy.extensions.filters.network.http_connection_manager.v3.HttpConnectionManager
                 stat_prefix: hello_service
-                http_filters:
-                  - name: envoy.filters.http.router
                 route_config:
                   name: route
                   virtual_hosts:
@@ -59,3 +57,7 @@ static_resources:
                                 present_match: true
                           direct_response:
                             status: 500
+                http_filters:
+                  - name: envoy.filters.http.router
+                    typed_config:
+                      "@type": type.googleapis.com/envoy.extensions.filters.http.router.v3.Router
